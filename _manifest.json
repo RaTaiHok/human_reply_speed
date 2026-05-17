@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "麦麦拟人回复速度",
   "description": "根据回复文本长度模拟真人打字耗时，让麦麦像正在输入后再发送消息",
   "author": {
