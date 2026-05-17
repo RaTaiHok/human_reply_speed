@@ -19,6 +19,8 @@ class HumanReplySpeedPlugin(HumanReplySpeedHookMixin, MaiBotPlugin):
 
         super().__init__()
         self._chat_locks: dict[str, asyncio.Lock] = {}
+        self._command_reply_counts: dict[str, int] = {}
+        self._command_reply_deadlines: dict[str, float] = {}
 
     async def on_load(self) -> None:
         """插件加载时输出当前状态"""
@@ -28,6 +30,8 @@ class HumanReplySpeedPlugin(HumanReplySpeedHookMixin, MaiBotPlugin):
     async def on_unload(self) -> None:
         """插件卸载时清理运行状态"""
 
+        self._command_reply_counts.clear()
+        self._command_reply_deadlines.clear()
         self.ctx.logger.info("拟人回复速度已卸载")
 
     async def on_config_update(self, scope: str, config_data: dict[str, object], version: str) -> None:
